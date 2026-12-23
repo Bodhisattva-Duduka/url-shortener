@@ -1,8 +1,12 @@
 import { z } from 'zod';
-import { createUrlSchema, getUrlSchema } from "./urls.schema";
+import { createUrlSchema, getUrlParamSchema } from "./urls.schema";
 
-export type OriginalURL = string;
+export type ShortenedUrlInput = z.infer<typeof getUrlParamSchema>;
 
-export type UrlInput = z.infer<typeof getUrlSchema>;
+export type OriginalURLOutput = string;
+
 
 export type CreateUrl = z.infer<typeof createUrlSchema>;
+
+export type ShortenedUrlOutput = string;
+

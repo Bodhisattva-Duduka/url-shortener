@@ -8,12 +8,13 @@ export const createUrlSchema = z.object({
   .trim()
   .min(2, "atleast 2 characters are required")
   .max(10, "exceeded max characters")
+  .regex(/^[a-zA-Z0-9]+$/, "Only alphanumeric characters (0-9, A-Z, a-z) are allowed")
   .optional()),
 
-  expiresAt : z.enum(["30min", "4hr", "24hr", "7d", "forever"])
+  expiresAt : z.enum(["30min", "4hr", "24hr", "7d", "never"])
 })
 
-export const getUrlSchema = z.object({
+export const getUrlParamSchema = z.object({
   id : z.string()
         .min(2, "atleast 2 characters are required")
         .max(10, "exceeded max characters")
