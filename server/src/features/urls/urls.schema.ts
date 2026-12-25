@@ -1,7 +1,13 @@
 import { z } from 'zod';
 
 export const createUrlSchema = z.object({
-  originalUrl : z.httpUrl().max(2048, "URL must be at most 2048 characters"),
+  originalUrl: z.string()
+    .trim()
+    .max(2048, "URL must be at most 2048 characters")
+    .transform((value) =>
+      /^[a-z][a-z\d+.-]*:\/\//i.test(value) ? value : `https://${value}`
+    )
+    .pipe(z.httpUrl().max(2048, "URL must be at most 2048 characters")),
 
   customCode : z.preprocess((val)=> (typeof val === "string" && val.trim() === "") ? undefined : val,
   z.string()
