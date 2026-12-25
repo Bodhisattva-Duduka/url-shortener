@@ -11,7 +11,7 @@ import isShortCodeDuplicateError from "../../utils/isDuplicateError";
 
 const BASEURl = process.env.CLIENT_URL
 
-const getOriginalURL = async (
+export const getOriginalURL = async (
   url: ShortenedUrlInput,
 ): Promise<OriginalURLOutput> => {
   const data = await URL.findOneAndUpdate({ shortenedURL: `${BASEURl}/${url.id}`},
@@ -32,7 +32,7 @@ const getOriginalURL = async (
 
 
 
-const createShortenedURL = async (
+export const createShortenedURL = async (
   data: CreateUrl
 ): Promise<ShortenedUrlOutput> => {
 
@@ -104,7 +104,7 @@ const createShortenedURL = async (
 
 };
 
-
 export const URLServices = {
-  getOriginalURL, createShortenedURL
+  getOriginalURL,
+  createShortenedURL
 }
