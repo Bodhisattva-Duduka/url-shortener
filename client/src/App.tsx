@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import './App.css'
 
 type Expiry = '30min' | '4hr' | '24hr' | '7d' | 'never'
@@ -38,14 +38,6 @@ function App() {
   const [copyError, setCopyError] = useState('')
   const urlInputRef = useRef<HTMLInputElement>(null)
   const customInputRef = useRef<HTMLInputElement>(null)
-  const redirectStarted = useRef(false)
-  const isRedirecting = window.location.pathname !== '/'
-
-  useEffect(() => {
-    if (window.location.pathname === '/' || redirectStarted.current) return
-    redirectStarted.current = true
-    window.location.replace(`/api${window.location.pathname}`)
-  }, [])
 
   function clearFieldError(field: FieldName) {
     setFieldErrors((current) => ({ ...current, [field]: undefined }))
@@ -169,15 +161,6 @@ function App() {
       setCopied(false)
       setCopyError('Copy is unavailable here. Select the link and copy it.')
     }
-  }
-
-  if (isRedirecting) {
-    return (
-      <main className="redirect-screen" aria-live="polite">
-        <span className="redirect-mark" aria-hidden="true" />
-        <p>Opening your link</p>
-      </main>
-    )
   }
 
   return (

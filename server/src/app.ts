@@ -1,7 +1,7 @@
 import express from "express";
-import router from "./features/urls/urls.routes";
-import { errorHandler } from "./middlewares/error.middleware";
-import { notFoundHandler } from "./middlewares/notFound.middleware";
+import router from "./features/urls/urls.routes.js";
+import { errorHandler } from "./middlewares/error.middleware.js";
+import { notFoundHandler } from "./middlewares/notFound.middleware.js";
 import cors from "cors";
 
 const app = express();

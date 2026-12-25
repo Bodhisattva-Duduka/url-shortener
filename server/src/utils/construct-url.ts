@@ -1,4 +1,4 @@
-import generateCode from "./generate-short-code"
+import generateCode from "./generate-short-code.js"
 
 const BASEURL = process.env.CLIENT_URL
 

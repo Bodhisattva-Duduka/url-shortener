@@ -1,9 +1,9 @@
 import { Router } from "express";
-import { URLController } from "./urls.controller";
+import { URLController } from "./urls.controller.js";
 
-import { validate } from "../../middlewares/validate";
+import { validate } from "../../middlewares/validate.js";
 
-import { getUrlRequestSchema, createUrlRequestSchema } from "./urls.schema";
+import { getUrlRequestSchema, createUrlRequestSchema } from "./urls.schema.js";
 
 const router = Router();
 
@@ -16,6 +16,12 @@ router.post(
 
 router.get(
   '/api/:id',
+  validate(getUrlRequestSchema),
+  URLController.getURL
+)
+
+router.get(
+  '/:id',
   validate(getUrlRequestSchema),
   URLController.getURL
 )

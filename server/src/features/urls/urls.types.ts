@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { createUrlSchema, getUrlParamSchema } from "./urls.schema";
+import { createUrlSchema, getUrlParamSchema } from "./urls.schema.js";
 
 export type ShortenedUrlInput = z.infer<typeof getUrlParamSchema>;
 

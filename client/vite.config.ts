@@ -10,6 +10,10 @@ export default defineConfig({
         target: "http://localhost:3000",
         changeOrigin: true,
       },
+      "^/(?!api(?:\\?|$))[A-Za-z0-9]{2,10}(?:\\?.*)?$": {
+        target: "http://localhost:3000",
+        changeOrigin: true,
+      },
     },
   },
 });

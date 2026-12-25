@@ -1,13 +1,13 @@
-import { URL } from "./urls.model";
-import { AppError } from "../../utils/AppError";
+import { URL } from "./urls.model.js";
+import { AppError } from "../../utils/AppError.js";
 import {
   CreateUrl,
   OriginalURLOutput,
   ShortenedUrlInput,
   ShortenedUrlOutput,
-} from "./urls.types";
-import generateShortenedURL from "../../utils/construct-url";
-import isShortCodeDuplicateError from "../../utils/isDuplicateError";
+} from "./urls.types.js";
+import generateShortenedURL from "../../utils/construct-url.js";
+import isShortCodeDuplicateError from "../../utils/isDuplicateError.js";
 
 const BASEURl = process.env.CLIENT_URL
 
