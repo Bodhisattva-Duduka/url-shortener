@@ -10,12 +10,12 @@ type ApiPayload = {
   errors?: Array<{ path?: string; message?: string }>
 }
 
-const expiryOptions: Array<{ value: Expiry; short: string; label: string }> = [
-  { value: '30min', short: '30m', label: '30 minutes' },
-  { value: '4hr', short: '4h', label: '4 hours' },
-  { value: '24hr', short: '24h', label: '24 hours' },
-  { value: '7d', short: '7d', label: '7 days' },
-  { value: 'never', short: '∞', label: 'No expiry' },
+const expiryOptions: Array<{ value: Expiry; choice: string; label: string }> = [
+  { value: '30min', choice: '30min', label: '30 minutes' },
+  { value: '4hr', choice: '4h', label: '4 hours' },
+  { value: '24hr', choice: '24h', label: '24 hours' },
+  { value: '7d', choice: '7d', label: '7 days' },
+  { value: 'never', choice: 'never', label: 'No expiry' },
 ]
 
 function isApiPayload(value: unknown): value is ApiPayload {
@@ -292,8 +292,7 @@ function App() {
                         }}
                       />
                       <span className="lifetime-card">
-                        <span className="lifetime-value">{option.short}</span>
-                        <span className="lifetime-label">{option.label}</span>
+                        <span className="lifetime-value">{option.choice}</span>
                       </span>
                     </label>
                   ))}
