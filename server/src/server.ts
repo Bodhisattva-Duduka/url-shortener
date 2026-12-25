@@ -1,5 +1,6 @@
 import "dotenv/config";
-
+import "./utils/construct-url.js";
+import  "./utils/generate-short-code.js";
 import app from "./app.js";
 import connectDB from "./config/db.js";
 

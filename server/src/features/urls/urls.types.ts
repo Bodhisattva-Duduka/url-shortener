@@ -3,6 +3,7 @@ import { createUrlSchema, getUrlParamSchema } from "./urls.schema";
 
 export type ShortenedUrlInput = z.infer<typeof getUrlParamSchema>;
 
+
 export type OriginalURLOutput = string;
 
 

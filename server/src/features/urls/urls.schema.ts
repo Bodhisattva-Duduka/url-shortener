@@ -19,3 +19,11 @@ export const getUrlParamSchema = z.object({
         .min(2, "atleast 2 characters are required")
         .max(10, "exceeded max characters")
 })
+
+export const createUrlRequestSchema = z.object({
+  body: createUrlSchema,
+});
+
+export const getUrlRequestSchema = z.object({
+  params: getUrlParamSchema,
+});

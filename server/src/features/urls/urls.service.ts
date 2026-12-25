@@ -6,12 +6,15 @@ import {
   ShortenedUrlInput,
   ShortenedUrlOutput,
 } from "./urls.types";
-import generateCode from "../../utils/generate-short-code";
+import generateShortenedURL from "../../utils/construct-url";
+import isShortCodeDuplicateError from "../../utils/isDuplicateError";
+
+const BASEURl = process.env.CLIENT_URL
 
 const getOriginalURL = async (
   url: ShortenedUrlInput,
-): Promise<OriginalURLOutput | null> => {
-  const data = await URL.findOneAndUpdate({ shortenedURL: url.id },
+): Promise<OriginalURLOutput> => {
+  const data = await URL.findOneAndUpdate({ shortenedURL: `${BASEURl}/${url.id}`},
     {
       $inc: {
         clicks: 1,
@@ -27,41 +30,81 @@ const getOriginalURL = async (
   return data.originalUrl;
 };
 
+
+
 const createShortenedURL = async (
   data: CreateUrl
-): Promise<ShortenedUrlOutput | null> => {
+): Promise<ShortenedUrlOutput> => {
 
 
   // duration handling
 
-  let duration : number | null = null;
+  let expiresAt: Date | undefined;
 
-
-  if(data.expiresAt === "30min"){
-    duration = 30 * 60 * 1000;
-  } else if(data.expiresAt === "4hr"){
-    duration = 4 * 60 * 60 * 1000;
-  } else if(data.expiresAt === "24hr"){
-    duration = 24 * 60 * 60 * 1000;
-  } else if(data.expiresAt === "7d"){
-    duration = 7 * 24 * 60 * 60 * 1000;
-  } else {
-    duration = null;
+  if (data.expiresAt === "30min") {
+    expiresAt = new Date(Date.now() + 30 * 60 * 1000);
+  } else if (data.expiresAt === "4hr") {
+    expiresAt = new Date(Date.now() + 4 * 60 * 60 * 1000);
+  } else if (data.expiresAt === "24hr") {
+    expiresAt = new Date(Date.now() + 24 * 60 * 60 * 1000);
+  } else if (data.expiresAt === "7d") {
+    expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
   }
 
   // custom code handling
 
   if(data.customCode){
+    const code = generateShortenedURL(data.customCode)
     
+    const document = await URL.create({
+      originalUrl : data.originalUrl,
+      shortenedURL : code,
+      clicks : 0,
+      ...(expiresAt && { expiresAt }),
+    })
+
+    const shortCode = document.shortenedURL
+
+    return shortCode;
+
   } else {
+
+    // retry handling
+    const MAX_TRIES = 4;
+
+    for(let i = 0; i<MAX_TRIES; i++){
+
+      try {
+
+        const code = generateShortenedURL();
+
+        const document = await URL.create({
+          originalUrl : data.originalUrl,
+          shortenedURL : code,
+          clicks : 0,
+          ...(expiresAt && { expiresAt }),
+        })
+
+        const shortCode = document.shortenedURL
+
+        return shortCode;
+
+      } catch (error) {
+        if(isShortCodeDuplicateError(error)){
+          continue;
+        }
+
+        throw error;
+      }
+    }
+
+    throw new Error("SHORT CODE GENERATION EXHAUSTED")
 
   }
 
 };
 
 
-
-
-// export const URLServices = {
-//   getOriginalURL
-// }
+export const URLServices = {
+  getOriginalURL, createShortenedURL
+}

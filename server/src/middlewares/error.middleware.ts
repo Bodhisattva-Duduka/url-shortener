@@ -30,6 +30,12 @@ export const errorHandler: ErrorRequestHandler = (
     error = new AppError("Invalid resource identifier", 400);
   }
 
+  // MongoDB Duplicate Key Error (E11000)
+  else if (typeof error === "object" && error !== null && error.code === 11000) {
+    const field = Object.keys(error.keyValue || {})[0] || "field";
+    error = new AppError(`Duplicate value for ${field}`, 409);
+  }
+
   // Handle application errors
   if (error instanceof AppError) {
     res.status(error.statusCode).json({
