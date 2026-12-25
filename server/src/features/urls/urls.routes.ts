@@ -7,16 +7,17 @@ import { getUrlRequestSchema, createUrlRequestSchema } from "./urls.schema";
 
 const router = Router();
 
-router.get(
-  '/:id',
-  validate(getUrlRequestSchema),
-  URLController.getURL
-)
 
 router.post(
-  '/url',
+  '/api/shorten',
   validate(createUrlRequestSchema),
   URLController.createURL
+)
+
+router.get(
+  '/api/:id',
+  validate(getUrlRequestSchema),
+  URLController.getURL
 )
 
 export default router;

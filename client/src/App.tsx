@@ -5,10 +5,14 @@ import './App.css'
 function App() {
   useEffect(() => {
     const fetchData = async () => {
-      const response = await fetch("/api/health");
+      const path = window.location.pathname
+      const response = await fetch(`/api${path}`);
       const data = await response.json();
 
-      console.log(data);
+      if(data.redirectUrl){
+        window.location.href = data.redirectUrl
+      }
+
     };
 
     fetchData();
