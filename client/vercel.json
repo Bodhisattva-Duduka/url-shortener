@@ -9,7 +9,7 @@
   "routes": [
     {
       "src": "^/([A-Za-z0-9]{2,10})$",
-      "destination": "https://url-shortener-m71h.vercel.app/:id"
+      "destination": "https://url-shortener-m71h.vercel.app/$1"
     }
   ]
 }
