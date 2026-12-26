@@ -1,9 +1,17 @@
 import generateCode from "./generate-short-code.js"
 
-const BASEURL = process.env.CLIENT_URL
+export const getClientBaseURL = (): string => {
+  const baseURL = process.env.CLIENT_URL?.trim().replace(/\/+$/, "");
+
+  if (!baseURL) {
+    throw new Error("CLIENT_URL is missing");
+  }
+
+  return baseURL;
+};
 
 function generateShortenedURL(code?: string) : string {
-  return `${BASEURL}/${code ?? generateCode()}`
+  return `${getClientBaseURL()}/${code ?? generateCode()}`
 }
 
 

@@ -13,7 +13,7 @@ function isShortCodeDuplicateError(error: unknown): boolean {
     return false;
   }
 
-  // The unique field in urls.model.ts is `shortenedURL`.
+  
   return (
     mongoError.keyPattern?.shortenedURL === 1 ||
     Object.hasOwn(mongoError.keyValue ?? {}, "shortenedURL")

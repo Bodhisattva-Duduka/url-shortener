@@ -1,6 +1,8 @@
 import { useRef, useState, type FormEvent } from 'react'
 import './App.css'
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+
 type Expiry = '30min' | '4hr' | '24hr' | '7d' | 'never'
 type FieldName = 'originalUrl' | 'customCode'
 
@@ -98,7 +100,7 @@ function App() {
 
     setIsSubmitting(true)
     try {
-      const response = await fetch('/api/shorten', {
+      const response = await fetch(`${API_BASE_URL}/api/shorten`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

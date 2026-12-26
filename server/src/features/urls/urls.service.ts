@@ -6,15 +6,13 @@ import {
   ShortenedUrlInput,
   ShortenedUrlOutput,
 } from "./urls.types.js";
-import generateShortenedURL from "../../utils/construct-url.js";
+import generateShortenedURL, { getClientBaseURL } from "../../utils/construct-url.js";
 import isShortCodeDuplicateError from "../../utils/isDuplicateError.js";
-
-const BASEURl = process.env.CLIENT_URL
 
 export const getOriginalURL = async (
   url: ShortenedUrlInput,
 ): Promise<OriginalURLOutput> => {
-  const data = await URL.findOneAndUpdate({ shortenedURL: `${BASEURl}/${url.id}`},
+  const data = await URL.findOneAndUpdate({ shortenedURL: `${getClientBaseURL()}/${url.id}`},
     {
       $inc: {
         clicks: 1,
